@@ -1,0 +1,303 @@
+[
+	{
+		"name": "get_account",
+		"title": "Get your Storelens account",
+		"description": "Read your Storelens plan, limits and usage: store scans, store spy reports, live ad lookups, contact reveals, lead rows and tracked stores. On Starter and Pro the usage is this month's; on Free it is the one-time total.",
+		"inputSchema": {
+			"type": "object",
+			"properties": {},
+			"additionalProperties": false
+		},
+		"annotations": {
+			"title": "Get your Storelens account",
+			"readOnlyHint": true,
+			"destructiveHint": false,
+			"idempotentHint": true,
+			"openWorldHint": false
+		}
+	},
+	{
+		"name": "detect_store",
+		"title": "Detect a store's theme, apps and stack",
+		"description": "Read a store's public home page and return its platform, Shopify theme, installed apps, tech stack, country, currency, product count and social links. Not metered on Starter and Pro. On Free a fresh read uses one of 5 store scans in total; a store scanned in the last day is returned from file and uses nothing.",
+		"inputSchema": {
+			"type": "object",
+			"properties": {
+				"url": {
+					"type": "string",
+					"minLength": 3,
+					"maxLength": 200,
+					"description": "Store address, for example allbirds.com or https://www.allbirds.com/"
+				},
+				"fresh": {
+					"type": "boolean",
+					"description": "Read the store again now instead of using a scan from the last day (paid plans)"
+				}
+			},
+			"additionalProperties": false,
+			"required": ["url"]
+		},
+		"annotations": {
+			"title": "Detect a store's theme, apps and stack",
+			"readOnlyHint": true,
+			"destructiveHint": false,
+			"idempotentHint": true,
+			"openWorldHint": true
+		}
+	},
+	{
+		"name": "get_store_report",
+		"title": "Get a store spy report",
+		"description": "Uses one store spy report from your plan (opening the same store again the same day is free). Shopify stores only. Returns the full catalog with prices, compare-at prices, stock and launch dates, catalog stats, launches in the last 30 days, best sellers and recent price and stock changes.",
+		"inputSchema": {
+			"type": "object",
+			"properties": {
+				"domain": {
+					"type": "string",
+					"minLength": 3,
+					"maxLength": 253,
+					"description": "Store address, for example allbirds.com"
+				},
+				"fresh": {
+					"type": "boolean",
+					"description": "Refresh the catalog now instead of using today's snapshot (paid plans)"
+				}
+			},
+			"additionalProperties": false,
+			"required": ["domain"]
+		},
+		"annotations": {
+			"title": "Get a store spy report",
+			"readOnlyHint": true,
+			"destructiveHint": false,
+			"idempotentHint": true,
+			"openWorldHint": true
+		}
+	},
+	{
+		"name": "get_store_ads",
+		"title": "Get a store's live Meta ads",
+		"description": "Uses one live ad lookup from your monthly allowance (Starter and Pro); the same store is free again for 3 days and a failed lookup is refunded. Returns the Meta ads the store runs now: creative, copy, call to action, start date and platforms.",
+		"inputSchema": {
+			"type": "object",
+			"properties": {
+				"domain": {
+					"type": "string",
+					"minLength": 3,
+					"maxLength": 253,
+					"description": "Store address, for example allbirds.com"
+				}
+			},
+			"additionalProperties": false,
+			"required": ["domain"]
+		},
+		"annotations": {
+			"title": "Get a store's live Meta ads",
+			"readOnlyHint": true,
+			"destructiveHint": false,
+			"idempotentHint": true,
+			"openWorldHint": true
+		}
+	},
+	{
+		"name": "reveal_store_contacts",
+		"title": "Reveal a store owner's contacts",
+		"description": "Uses one contact reveal from your monthly allowance (Starter and Pro), refunded when nothing is found; stores revealed before are free. Run Detect on the store first. Returns up to 3 owners or executives with name, title, business email, email status and LinkedIn. People and stores that opted out at storelensapp.com/opt-out/ are never returned.",
+		"inputSchema": {
+			"type": "object",
+			"properties": {
+				"domain": {
+					"type": "string",
+					"minLength": 3,
+					"maxLength": 253,
+					"description": "Store address, for example allbirds.com"
+				}
+			},
+			"additionalProperties": false,
+			"required": ["domain"]
+		},
+		"annotations": {
+			"title": "Reveal a store owner's contacts",
+			"readOnlyHint": false,
+			"destructiveHint": false,
+			"idempotentHint": true,
+			"openWorldHint": true
+		}
+	},
+	{
+		"name": "list_tracked_stores",
+		"title": "List tracked stores",
+		"description": "List the stores you track for daily price, launch and stock alerts, with the number of changes in the last 7 days and your plan's tracking limit.",
+		"inputSchema": {
+			"type": "object",
+			"properties": {},
+			"additionalProperties": false
+		},
+		"annotations": {
+			"title": "List tracked stores",
+			"readOnlyHint": true,
+			"destructiveHint": false,
+			"idempotentHint": true,
+			"openWorldHint": false
+		}
+	},
+	{
+		"name": "track_store",
+		"title": "Track a store",
+		"description": "Start tracking a Shopify store: Storelens compares its catalog every day and records new products, price changes, sell-outs and restocks. Counts toward your plan's tracked-store limit; does not use a spy report.",
+		"inputSchema": {
+			"type": "object",
+			"properties": {
+				"domain": {
+					"type": "string",
+					"minLength": 3,
+					"maxLength": 253,
+					"description": "Store address, for example allbirds.com"
+				}
+			},
+			"additionalProperties": false,
+			"required": ["domain"]
+		},
+		"annotations": {
+			"title": "Track a store",
+			"readOnlyHint": false,
+			"destructiveHint": false,
+			"idempotentHint": true,
+			"openWorldHint": true
+		}
+	},
+	{
+		"name": "untrack_store",
+		"title": "Stop tracking a store",
+		"description": "Stop tracking a store. Its past changes stay in the store's report; no new alerts are recorded.",
+		"inputSchema": {
+			"type": "object",
+			"properties": {
+				"domain": {
+					"type": "string",
+					"minLength": 3,
+					"maxLength": 253,
+					"description": "Store address, for example allbirds.com"
+				}
+			},
+			"additionalProperties": false,
+			"required": ["domain"]
+		},
+		"annotations": {
+			"title": "Stop tracking a store",
+			"readOnlyHint": false,
+			"destructiveHint": true,
+			"idempotentHint": true,
+			"openWorldHint": false
+		}
+	},
+	{
+		"name": "get_alerts",
+		"title": "Get alerts for tracked stores",
+		"description": "Changes in your tracked stores over the last 1 to 30 days: new products, price drops and rises, sell-outs and restocks, newest first, up to 200.",
+		"inputSchema": {
+			"type": "object",
+			"properties": {
+				"days": {
+					"type": "integer",
+					"minimum": 1,
+					"maximum": 30,
+					"default": 7,
+					"description": "How many days back, 1 to 30"
+				}
+			},
+			"additionalProperties": false
+		},
+		"annotations": {
+			"title": "Get alerts for tracked stores",
+			"readOnlyHint": true,
+			"destructiveHint": false,
+			"idempotentHint": true,
+			"openWorldHint": false
+		}
+	},
+	{
+		"name": "get_lead_filters",
+		"title": "Get lead search filters",
+		"description": "The themes, apps, countries and niches in the Shopify store index, with counts, to use in Search Leads.",
+		"inputSchema": {
+			"type": "object",
+			"properties": {},
+			"additionalProperties": false
+		},
+		"annotations": {
+			"title": "Get lead search filters",
+			"readOnlyHint": true,
+			"destructiveHint": false,
+			"idempotentHint": true,
+			"openWorldHint": false
+		}
+	},
+	{
+		"name": "search_leads",
+		"title": "Search Shopify store leads",
+		"description": "Search the index of live Shopify stores by theme, app, country, niche and catalog size, 50 rows per page. Starter shows up to 100 rows per search and Pro up to 500, with no allowance used; Free shows 10 stores in total. Each row has domain, store name, theme, apps, country, currency, niche, product count and social links.",
+		"inputSchema": {
+			"type": "object",
+			"properties": {
+				"q": {
+					"type": "string",
+					"maxLength": 200,
+					"description": "Words in the store name or domain"
+				},
+				"theme": {
+					"type": "string",
+					"maxLength": 200,
+					"description": "Base theme name, for example Dawn"
+				},
+				"app": {
+					"type": "string",
+					"maxLength": 200,
+					"description": "App handle or name, for example klaviyo"
+				},
+				"country": {
+					"type": "string",
+					"maxLength": 2,
+					"description": "Two-letter country code, for example US"
+				},
+				"category": {
+					"type": "string",
+					"maxLength": 200,
+					"description": "Niche, as listed by Get Filters"
+				},
+				"min_products": {
+					"type": "integer",
+					"minimum": 0,
+					"description": "Minimum catalog size"
+				},
+				"max_products": {
+					"type": "integer",
+					"minimum": 0,
+					"description": "Maximum catalog size"
+				},
+				"sort": {
+					"type": "string",
+					"enum": ["newest", "products", "name"],
+					"description": "Sort order"
+				},
+				"include_myshopify": {
+					"type": "boolean",
+					"description": "Also include stores without their own domain"
+				},
+				"page": {
+					"type": "integer",
+					"minimum": 0,
+					"description": "Page number, 50 rows each, starting at 0"
+				}
+			},
+			"additionalProperties": false
+		},
+		"annotations": {
+			"title": "Search Shopify store leads",
+			"readOnlyHint": true,
+			"destructiveHint": false,
+			"idempotentHint": true,
+			"openWorldHint": false
+		}
+	}
+]

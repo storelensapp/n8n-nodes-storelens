@@ -1,0 +1,114 @@
+{
+	"name": "Storelens competitor price and launch alerts",
+	"nodes": [
+		{
+			"parameters": {
+				"rule": {
+					"interval": [
+						{
+							"field": "weeks",
+							"triggerAtDay": [1],
+							"triggerAtHour": 8
+						}
+					]
+				}
+			},
+			"id": "schedule",
+			"name": "Every Monday",
+			"type": "n8n-nodes-base.scheduleTrigger",
+			"typeVersion": 1.2,
+			"position": [0, 0]
+		},
+		{
+			"parameters": {
+				"resource": "store",
+				"operation": "detect_store",
+				"detect_store__url": "allbirds.com"
+			},
+			"id": "detect",
+			"name": "Detect competitor store",
+			"type": "n8n-nodes-storelens.storelens",
+			"typeVersion": 1,
+			"position": [240, 0],
+			"credentials": {
+				"storelensOAuth2Api": {
+					"id": "",
+					"name": "Storelens account"
+				}
+			}
+		},
+		{
+			"parameters": {
+				"resource": "trackedStore",
+				"operation": "track_store",
+				"track_store__domain": "={{ $json.scan.domain }}"
+			},
+			"id": "track",
+			"name": "Track competitor",
+			"type": "n8n-nodes-storelens.storelens",
+			"typeVersion": 1,
+			"position": [480, 0],
+			"credentials": {
+				"storelensOAuth2Api": {
+					"id": "",
+					"name": "Storelens account"
+				}
+			}
+		},
+		{
+			"parameters": {
+				"resource": "alert",
+				"operation": "get_alerts",
+				"options_get_alerts": {
+					"days": 7
+				}
+			},
+			"id": "alerts",
+			"name": "Last week's alerts",
+			"type": "n8n-nodes-storelens.storelens",
+			"typeVersion": 1,
+			"position": [720, 0],
+			"credentials": {
+				"storelensOAuth2Api": {
+					"id": "",
+					"name": "Storelens account"
+				}
+			}
+		}
+	],
+	"connections": {
+		"Every Monday": {
+			"main": [
+				[
+					{
+						"node": "Detect competitor store",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Detect competitor store": {
+			"main": [
+				[
+					{
+						"node": "Track competitor",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Track competitor": {
+			"main": [
+				[
+					{
+						"node": "Last week's alerts",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
+}

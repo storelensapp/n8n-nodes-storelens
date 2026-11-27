@@ -1,0 +1,46 @@
+{
+	"get_account": {
+		"method": "GET",
+		"path": "/v1/account"
+	},
+	"detect_store": {
+		"method": "GET",
+		"path": "/v1/detect"
+	},
+	"get_store_report": {
+		"method": "GET",
+		"path": "/v1/stores/:domain"
+	},
+	"get_store_ads": {
+		"method": "GET",
+		"path": "/v1/stores/:domain/ads"
+	},
+	"reveal_store_contacts": {
+		"method": "POST",
+		"path": "/v1/stores/:domain/contacts"
+	},
+	"list_tracked_stores": {
+		"method": "GET",
+		"path": "/v1/tracked"
+	},
+	"track_store": {
+		"method": "POST",
+		"path": "/v1/tracked"
+	},
+	"untrack_store": {
+		"method": "DELETE",
+		"path": "/v1/tracked/:domain"
+	},
+	"get_alerts": {
+		"method": "GET",
+		"path": "/v1/alerts"
+	},
+	"get_lead_filters": {
+		"method": "GET",
+		"path": "/v1/leads/filters"
+	},
+	"search_leads": {
+		"method": "GET",
+		"path": "/v1/leads"
+	}
+}
