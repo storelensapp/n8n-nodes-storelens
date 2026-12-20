@@ -2,7 +2,7 @@
 	{
 		"name": "get_account",
 		"title": "Get your Storelens account",
-		"description": "Read your Storelens plan, limits and usage: store scans, store spy reports, live ad lookups, contact reveals, lead rows and tracked stores. On Starter and Pro the usage is this month's; on Free it is the one-time total.",
+		"description": "Read your Storelens plan, limits and usage: store scans, store spy reports, live ad lookups, contact reveals, lead rows and tracked stores. Usage is this month's. Works without a subscription and then reports plan \"none\".",
 		"inputSchema": {
 			"type": "object",
 			"properties": {},
@@ -19,7 +19,7 @@
 	{
 		"name": "detect_store",
 		"title": "Detect a store's theme, apps and stack",
-		"description": "Read a store's public home page and return its platform, Shopify theme, installed apps, tech stack, country, currency, product count and social links. Not metered on Starter and Pro. On Free a fresh read uses one of 5 store scans in total; a store scanned in the last day is returned from file and uses nothing.",
+		"description": "Read a store's public home page and return its platform, Shopify theme, installed apps, tech stack, country, currency, product count and social links. Needs an active subscription; not metered on Starter and Pro. A store scanned in the last day is returned from file.",
 		"inputSchema": {
 			"type": "object",
 			"properties": {
@@ -48,7 +48,7 @@
 	{
 		"name": "get_store_report",
 		"title": "Get a store spy report",
-		"description": "Uses one store spy report from your plan (opening the same store again the same day is free). Shopify stores only. Returns the full catalog with prices, compare-at prices, stock and launch dates, catalog stats, launches in the last 30 days, best sellers and recent price and stock changes.",
+		"description": "Uses one store spy report from your plan (opening the same store again the same day uses nothing). Shopify stores only. Returns the full catalog with prices, compare-at prices, stock and launch dates, catalog stats, launches in the last 30 days, best sellers and recent price and stock changes.",
 		"inputSchema": {
 			"type": "object",
 			"properties": {
@@ -77,7 +77,7 @@
 	{
 		"name": "get_store_ads",
 		"title": "Get a store's live Meta ads",
-		"description": "Uses one live ad lookup from your monthly allowance (Starter and Pro); the same store is free again for 3 days and a failed lookup is refunded. Returns the Meta ads the store runs now: creative, copy, call to action, start date and platforms.",
+		"description": "Uses one live ad lookup from your monthly allowance (Starter and Pro); the same store again within 3 days uses nothing and a failed lookup is refunded. Returns the Meta ads the store runs now: creative, copy, call to action, start date and platforms.",
 		"inputSchema": {
 			"type": "object",
 			"properties": {
@@ -102,7 +102,7 @@
 	{
 		"name": "reveal_store_contacts",
 		"title": "Reveal a store owner's contacts",
-		"description": "Uses one contact reveal from your monthly allowance (Starter and Pro), refunded when nothing is found; stores revealed before are free. Run Detect on the store first. Returns up to 3 owners or executives with name, title, business email, email status and LinkedIn. People and stores that opted out at storelensapp.com/opt-out/ are never returned.",
+		"description": "Uses one contact reveal from your monthly allowance (Starter and Pro), refunded when nothing is found; stores revealed before use nothing. Run Detect on the store first. Returns up to 3 owners or executives with name, title, business email, email status and LinkedIn. People and stores that opted out at storelensapp.com/opt-out/ are never returned.",
 		"inputSchema": {
 			"type": "object",
 			"properties": {
@@ -236,7 +236,7 @@
 	{
 		"name": "search_leads",
 		"title": "Search Shopify store leads",
-		"description": "Search the index of live Shopify stores by theme, app, country, niche and catalog size, 50 rows per page. Starter shows up to 100 rows per search and Pro up to 500, with no allowance used; Free shows 10 stores in total. Each row has domain, store name, theme, apps, country, currency, niche, product count and social links.",
+		"description": "Search the index of live Shopify stores by theme, app, country, niche and catalog size, 50 rows per page. Starter shows up to 100 rows per search and Pro up to 500, with no allowance used. Each row has domain, store name, theme, apps, country, currency, niche, product count and social links.",
 		"inputSchema": {
 			"type": "object",
 			"properties": {

@@ -8,7 +8,7 @@ Install `n8n-nodes-storelens` from **Settings → Community nodes** in your n8n 
 
 ## Authentication
 
-Create the **Storelens OAuth2 API** credential, select **Connect my account**, sign in to Storelens (a free account works), and approve the listed permissions. Credentials use dynamic registration, OAuth authorization code flow, PKCE, expiring access tokens, and refresh tokens. The API resource is `https://storelensapp.com/v1`; REST tokens are separate from MCP tokens. Disconnect at any time from `https://storelensapp.com/oauth/n8n/connections` or from Settings in the Storelens dashboard.
+Create the **Storelens OAuth2 API** credential, select **Connect my account**, sign in to your Storelens account (an active Starter or Pro subscription is needed to run operations), and approve the listed permissions. Credentials use dynamic registration, OAuth authorization code flow, PKCE, expiring access tokens, and refresh tokens. The API resource is `https://storelensapp.com/v1`; REST tokens are separate from MCP tokens. Disconnect at any time from `https://storelensapp.com/oauth/n8n/connections` or from Settings in the Storelens dashboard.
 
 ## Resources and operations
 
@@ -28,7 +28,7 @@ Choose a **Resource**, then an **Operation**. Only operations and input fields f
 | Lead → Get Filters       | `GET /v1/leads/filters`            | Themes, apps, countries and niches in the Shopify store index, with counts.                                              |
 | Lead → Search            | `GET /v1/leads`                    | Shopify stores filtered by theme, app, country, niche and catalog size, 50 rows per page.                                |
 
-Every operation runs on your Storelens plan with the same allowances as the web app and the MCP server. Get Report, Get Ads and Reveal Contacts each use one unit of the matching allowance; reopening the same store the same day (reports), within 3 days (ads) or a store revealed before (contacts) is free, and a contact reveal that finds nothing is refunded. Detect is not metered on paid plans. People and stores that opted out at [storelensapp.com/opt-out](https://storelensapp.com/opt-out/) never appear in contact results. See [pricing](https://storelensapp.com/pricing/) for the allowances of each plan.
+Every operation needs an active Storelens subscription and runs with the same allowances as the web app and the MCP server. Get Report, Get Ads and Reveal Contacts each use one unit of the matching allowance; reopening the same store the same day (reports), within 3 days (ads) or a store revealed before (contacts) uses nothing, and a contact reveal that finds nothing is refunded. Detect is not metered. People and stores that opted out at [storelensapp.com/opt-out](https://storelensapp.com/opt-out/) never appear in contact results. See [pricing](https://storelensapp.com/pricing/) for the allowances of each plan.
 
 ## Example
 
